@@ -1,12 +1,12 @@
 ---
 title: "{{title}}"
 created: "{{date:YYYY-MM-DD}}"
-subject-family:
-semester:
-difficulty:
+subject-family: 
+semester: 
+difficulty: 
 prerequisites: []
-partials:
-final-grade:
+partials: []
+final-grade: 
 status: in-progress
 tags:
   - study-guide
@@ -16,8 +16,9 @@ tags:
 > For every new chapter, write as much as possible in **1. Initial Knowledge** without lookups, as if writing a textbook for someone who has never researched the subject. You may check a syllabus or table of contents as a reminder. **No AI should be used at all.**
 
 ## Syllabus & Textbook Roadmap
-**Chapters Completed:** `$= const t = dv.current().file.tasks.filter(x => x.section.subpath === "Syllabus & Textbook Roadmap" && x.parent === undefined); const d = t.filter(x => x.completed).length; const tot = t.length; const p = tot ? Math.round((d / tot) * 100) : 0; '<progress value="' + d + '" max="' + tot + '"></progress> **' + p + '%** (' + d + '/' + tot + ')'`
-**Knowledge Gaps Resolved:** `$= const g = dv.current().file.tasks.filter(x => x.section.subpath === "2. Knowledge Gaps & Questions"); const gd = g.filter(x => x.completed).length; const gtot = g.length; const gp = gtot ? Math.round((gd / gtot) * 100) : 0; '<progress value="' + gd + '" max="' + gtot + '"></progress> **' + gp + '%** (' + gd + '/' + gtot + ')'`
+**Chapters Completed:** `$= const t = dv.current().file.tasks.filter(x => x.section.subpath && x.section.subpath.includes("Syllabus") && !x.parent); const d = t.filter(x => x.completed).length; const tot = t.length; const p = tot ? Math.round((d / tot) * 100) : 0; '<progress value="' + d + '" max="' + tot + '"></progress> **' + p + '%** (' + d + '/' + tot + ')'`
+
+**Knowledge Gaps Resolved:** `$= const g = dv.current().file.tasks.filter(x => x.section.subpath && x.section.subpath.includes("Knowledge Gaps")); const gd = g.filter(x => x.completed).length; const gtot = g.length; const gp = gtot ? Math.round((gd / gtot) * 100) : 0; '<progress value="' + gd + '" max="' + gtot + '"></progress> **' + gp + '%** (' + gd + '/' + gtot + ')'`
 
 > [!abstract]- Paste Textbook TOC / Course Outline Here
 > *Drop the raw textbook table of contents here on Day 1. Top-level checkboxes (`- [ ]`) drive the Chapter progress bar above; indented sub-bullets won't skew the chapter count.*

@@ -1,6 +1,9 @@
 ---
 tags: [dashboard]
 ---
+
+# Study Dashboard
+
 ## Active Courses
 ```dataviewjs
 const isDone = p => p.status === "mastered" || (p["final-grade"] !== null && p["final-grade"] !== undefined && p["final-grade"] !== "");
@@ -10,13 +13,13 @@ const pages = dv.pages('#study-guide')
   .sort(p => p.semester, 'asc');
 
 const rows = pages.map(p => {
-  const chapTasks = p.file.tasks.filter(t => t.section.subpath === "Syllabus & Textbook Roadmap" && t.parent === undefined);
+  const chapTasks = p.file.tasks.filter(t => t.section.subpath && t.section.subpath.includes("Syllabus") && !t.parent);
   const cDone = chapTasks.filter(t => t.completed).length;
   const cTot = chapTasks.length;
   const cPct = cTot ? Math.round((cDone / cTot) * 100) : 0;
   const bar = `<progress value="${cDone}" max="${cTot}"></progress> ${cPct}%`;
 
-  const openGaps = p.file.tasks.filter(t => t.section.subpath === "2. Knowledge Gaps & Questions" && !t.completed).length;
+  const openGaps = p.file.tasks.filter(t => t.section.subpath && t.section.subpath.includes("Knowledge Gaps") && !t.completed).length;
 
   const parts = Array.isArray(p.partials) ? p.partials.filter(x => x !== null && x !== "") : [];
   const partStr = parts.length ? parts.join(", ") : "—";
@@ -75,7 +78,9 @@ dv.table(["Course", "Sem", "Diff", "Chapters", "Gaps", "Partials", "Grade"], row
 > ```dataview
 > TASK
 > FROM #study-guide
-> WHERE !completed AND meta(section).subpath = "2. Knowledge Gaps & Questions"
+> WHERE !completed
+>   AND contains(meta(section).subpath, "Knowledge Gaps")
+>   AND file.name != "Template - Semester Starter"
 > GROUP BY file.link
 > ```
 
