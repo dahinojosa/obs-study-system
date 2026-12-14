@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "1d2eaf71ef4a71bb",
+    "type": "split",
+    "children": [
+      {
+        "id": "628aa9c425cc1b06",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "513bcda129da505c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "2026/01-aug-dec/algebra-superior.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "algebra-superior"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "7a2bb41e9fcb3f55",
+    "type": "split",
+    "children": [
+      {
+        "id": "eaee6de3b47172e1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "501fefeceb7ad928",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "7296ef7e184c7f90",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "966bda5d4f70b373",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "04f70cede5432dd8",
+    "type": "split",
+    "children": [
+      {
+        "id": "f5c2d94a760ed67f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "76355de341457b75",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "main/Summary of Study Guide.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Summary of Study Guide"
+            }
+          },
+          {
+            "id": "e5d70f8e7d027e83",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "main/Summary of Study Guide.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Summary of Study Guide"
+            }
+          },
+          {
+            "id": "c037e59fed55e74e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "2f187a8429dc649a",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "5490cfa04461569e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "2026/01-aug-dec/algebra-superior.md",
+                "followCursor": false,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "513bcda129da505c",
+  "lastOpenFiles": [
+    "2026/01-aug-dec/calculo-diferencial.md",
+    "2026/01-aug-dec/estatica-y-dinamica.md",
+    "2026/01-aug-dec/fisica-experimental-i.md",
+    "2026/01-aug-dec/taller-de-fisica-y-matematicas.md",
+    "templates/chapter-block.md",
+    "templates/sample-subject.md",
+    "dashboard.md",
+    "2026/01-aug-dec/algebra-superior.md",
+    "Untitled.md",
+    "2027/01-jan-may/history-of-physics.md",
+    "2027/01-jan-may/basic-programming.md",
+    "2027/01-jan-may/integral-calculus.md",
+    "2026/INIT.KNOW; Superior Algebra.md",
+    "2026/Purpose.md",
+    "2026/INIT.KNOW; Physics I.md",
+    "2026/INIT.KNOW; Differential Calculus.md",
+    "2026/01-aug-dec",
+    "2027/01-jan-may/waves-and-thermodynamics.md",
+    "2027/01-jan-may/matrix-algebra.md",
+    "2027/02-aug-dec",
+    "2027/jan-may/subject-list.md",
+    "templates",
+    "2027/01-jan-may",
+    "2027",
+    "2026",
+    "main/Summary of Study Guide.md",
+    "main/Physics - Practice Questions 1.md",
+    "main/Physics - Practice Questions.md",
+    "main/Answer Key Physics.md",
+    "main/Drawing 2026-07-02 17.23.04.excalidraw.md",
+    "main/GUIA ESTUDIO 2O26.pdf",
+    "Physics.md",
+    "Excalidraw",
+    "main"
+  ]
+}
