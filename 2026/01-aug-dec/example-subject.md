@@ -20,9 +20,22 @@ tags:
 > For every new chapter, write as much as possible in **1. Initial Knowledge** without lookups, as if writing a textbook for someone who has never researched the subject. You may check a syllabus or table of contents as a reminder. **No AI should be used at all.**
 
 ## Syllabus & Textbook Roadmap
-**Chapters Completed:** `$= const t = dv.current().file.tasks.filter(x => x.section.subpath && x.section.subpath.includes("Syllabus") && !x.parent); const d = t.filter(x => x.completed).length; const tot = t.length; const p = tot ? Math.round((d / tot) * 100) : 0; '<progress value="' + d + '" max="' + tot + '"></progress> **' + p + '%** (' + d + '/' + tot + ')'`
+```dataviewjs
+const tasks = dv.current().file.tasks;
 
-**Knowledge Gaps Resolved:** `$= const g = dv.current().file.tasks.filter(x => x.section.subpath && x.section.subpath.includes("Knowledge Gaps")); const gd = g.filter(x => x.completed).length; const gtot = g.length; const gp = gtot ? Math.round((gd / gtot) * 100) : 0; '<progress value="' + gd + '" max="' + gtot + '"></progress> **' + gp + '%** (' + gd + '/' + gtot + ')'`
+const chaps = tasks.filter(x => x.section.subpath && x.section.subpath.includes("Syllabus") && !x.parent);
+const cDone = chaps.filter(x => x.completed).length;
+const cTot = chaps.length;
+const cPct = cTot ? Math.round((cDone / cTot) * 100) : 0;
+
+const gaps = tasks.filter(x => x.section.subpath && x.section.subpath.includes("Knowledge Gaps"));
+const gDone = gaps.filter(x => x.completed).length;
+const gTot = gaps.length;
+const gPct = gTot ? Math.round((gDone / gTot) * 100) : 0;
+
+dv.paragraph(`**Chapters Completed:** <progress value="${cDone}" max="${cTot}"></progress> **${cPct}%** (${cDone}/${cTot})`);
+dv.paragraph(`**Knowledge Gaps Resolved:** <progress value="${gDone}" max="${gTot}"></progress> **${gPct}%** (${gDone}/${gTot})`);
+```
 
 > [!abstract]- Paste Textbook TOC / Course Outline Here
 > *Drop the raw textbook table of contents here on Day 1. Top-level checkboxes (`- [ ]`) drive the Chapter progress bar above; indented sub-bullets won't skew the chapter count.*
@@ -47,7 +60,7 @@ To find the specific path $y(x)$ that extremizes $J[y]$ between two fixed endpoi
 
 $$\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) = 0$$
 
-When applied to physics, we define the Lagrangian $L = T - V$ (kinetic minus potential energy) and integrate over time to get the **Action**, $S = \int_{t_1}^{t_2} L(q, \dot{q}, t) \, dt$. Nature chooses the trajectory that makes $\delta S = 0$.
+When applied to physics, we define the Lagrangian $\mathcal{L} = T - V$ (kinetic minus potential energy) and integrate over time to get the **Action**, $S = \int_{t_1}^{t_2} \mathcal{L}(q, \dot{q}, t) \, dt$. Nature chooses the trajectory that makes $\delta S = 0$.
 
 ## 2. Knowledge Gaps & Questions
 - [x] How do you shortcut the Euler-Lagrange equation when $F$ does not explicitly depend on $x$?
@@ -58,7 +71,7 @@ When applied to physics, we define the Lagrangian $L = T - V$ (kinetic minus pot
 
 ### Conceptual Foundations
 * **Beltrami Identity:** When $\frac{\partial F}{\partial x} = 0$, the Euler-Lagrange equation simplifies directly to a first integral, eliminating the second derivative entirely.
-* **Hamilton's Principle:** Unlike Newtonian mechanics (which uses local vector forces $\vec{F} = m\vec{a}$), Lagrangian mechanics uses scalar energy functions invariant under arbitrary coordinate transformations.
+* **Hamilton's Principle:** Unlike Newtonian mechanics (which uses local vector forces $\mathbf{F} = m\mathbf{a}$), Lagrangian mechanics uses scalar energy functions invariant under arbitrary coordinate transformations.
 
 > [!abstract]- Formal Definitions, Axioms & Theorems
 > **Theorem 1.1 (Beltrami Identity):** If $F(y, y')$ has no explicit dependence on the independent variable $x$, then any extremal satisfies:
@@ -86,7 +99,7 @@ When applied to physics, we define the Lagrangian $L = T - V$ (kinetic minus pot
 > ```
 
 ## 4. Synthesis & Self-Test
-- **Key Takeaways:** Use Euler-Lagrange directly when $x$ (or $t$) appears explicitly in the integrand; immediately drop to the Beltrami Identity whenever the integrand is cyclic in the independent variable (which also corresponds to conservation of energy when $L$ has no explicit $t$).
+- **Key Takeaways:** Use Euler-Lagrange directly when $x$ (or $t$) appears explicitly in the integrand; immediately drop to the Beltrami Identity whenever the integrand is cyclic in the independent variable (which also corresponds to conservation of energy when $\mathcal{L}$ has no explicit $t$).
 - **Self-Test Prompts:**
   - Q: What boundary condition must the variation $\eta(x)$ satisfy when deriving the standard Euler-Lagrange equation?
     - A: $\eta(x_1) = \eta(x_2) = 0$ so the boundary term $\left[\frac{\partial F}{\partial y'}\eta(x)\right]_{x_1}^{x_2}$ vanishes during integration by parts.
@@ -96,7 +109,7 @@ When applied to physics, we define the Lagrangian $L = T - V$ (kinetic minus pot
 # Chapter 2: Lagrangian Mechanics & Symmetries
 
 ## 1. Initial Knowledge
-When a system has $N$ particles and $k$ holonomic constraint equations of the form $f_i(\vec{r}_1, \dots, \vec{r}_N, t) = 0$, the system only has $s = 3N - k$ true degrees of freedom. Choosing $s$ independent **generalized coordinates** $q_1, \dots, q_s$ automatically satisfies the constraints without needing to solve for unknown constraint forces...
+When a system has $N$ particles and $k$ holonomic constraint equations of the form $f_i(\mathbf{r}_1, \dots, \mathbf{r}_N, t) = 0$, the system only has $s = 3N - k$ true degrees of freedom. Choosing $s$ independent **generalized coordinates** $q_1, \dots, q_s$ automatically satisfies the constraints without needing to solve for unknown constraint forces.
 
 ## 2. Knowledge Gaps & Questions
-- [ ] Derive the generalized momentum conjugate to $q_j$ and prove conservation when $\frac{\partial L}{\partial q_j} = 0$.
+- [ ] Derive the generalized momentum conjugate to $q_j$ and prove conservation when $\frac{\partial \mathcal{L}}{\partial q_j} = 0$.

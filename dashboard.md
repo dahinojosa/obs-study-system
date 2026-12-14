@@ -2,14 +2,12 @@
 tags: [dashboard]
 ---
 
-# Study Dashboard
-
 ## Active Courses
 ```dataviewjs
 const isDone = p => p.status === "mastered" || (p["final-grade"] !== null && p["final-grade"] !== undefined && p["final-grade"] !== "");
 
 const pages = dv.pages('#study-guide')
-  .where(p => !isDone(p) && p.file.name !== "Template - Semester Starter")
+  .where(p => !isDone(p) && p.file.name !== "sample-subject" && !p.file.path.startsWith("templates/"))
   .sort(p => p.semester, 'asc');
 
 const rows = pages.map(p => {
@@ -47,7 +45,7 @@ dv.table(["Course", "Sem", "Diff", "Chapters", "Gaps", "Partials", "Grade"], row
 > const isDone = p => p.status === "mastered" || (p["final-grade"] !== null && p["final-grade"] !== undefined && p["final-grade"] !== "");
 > 
 > const donePages = dv.pages('#study-guide')
->   .where(p => isDone(p))
+>   .where(p => isDone(p) && p.file.name !== "sample-subject" && !p.file.path.startsWith("templates/"))
 >   .sort(p => p.semester, 'asc');
 > 
 > const rows = donePages.map(p => [
@@ -80,7 +78,8 @@ dv.table(["Course", "Sem", "Diff", "Chapters", "Gaps", "Partials", "Grade"], row
 > FROM #study-guide
 > WHERE !completed
 >   AND contains(meta(section).subpath, "Knowledge Gaps")
->   AND file.name != "Template - Semester Starter"
+>   AND file.name != "sample-subject"
+>   AND !startswith(file.path, "templates/")
 > GROUP BY file.link
 > ```
 
@@ -92,6 +91,7 @@ LIST "Last edited: " + dateformat(file.mtime, "MMM dd")
 FROM #study-guide
 WHERE status != "mastered"
   AND !final-grade
-  AND file.name != "Template - Semester Starter"
+  AND file.name != "sample-subject"
+  AND !startswith(file.path, "templates/")
   AND file.mtime < date(today) - dur(7 days)
 ```

@@ -16,9 +16,22 @@ tags:
 > For every new chapter, write as much as possible in **1. Initial Knowledge** without lookups, as if writing a textbook for someone who has never researched the subject. You may check a syllabus or table of contents as a reminder. **No AI should be used at all.**
 
 ## Syllabus & Textbook Roadmap
-**Chapters Completed:** `$= const t = dv.current().file.tasks.filter(x => x.section.subpath && x.section.subpath.includes("Syllabus") && !x.parent); const d = t.filter(x => x.completed).length; const tot = t.length; const p = tot ? Math.round((d / tot) * 100) : 0; '<progress value="' + d + '" max="' + tot + '"></progress> **' + p + '%** (' + d + '/' + tot + ')'`
+```dataviewjs
+const tasks = dv.current().file.tasks;
 
-**Knowledge Gaps Resolved:** `$= const g = dv.current().file.tasks.filter(x => x.section.subpath && x.section.subpath.includes("Knowledge Gaps")); const gd = g.filter(x => x.completed).length; const gtot = g.length; const gp = gtot ? Math.round((gd / gtot) * 100) : 0; '<progress value="' + gd + '" max="' + gtot + '"></progress> **' + gp + '%** (' + gd + '/' + gtot + ')'`
+const chaps = tasks.filter(x => x.section.subpath && x.section.subpath.includes("Syllabus") && !x.parent);
+const cDone = chaps.filter(x => x.completed).length;
+const cTot = chaps.length;
+const cPct = cTot ? Math.round((cDone / cTot) * 100) : 0;
+
+const gaps = tasks.filter(x => x.section.subpath && x.section.subpath.includes("Knowledge Gaps"));
+const gDone = gaps.filter(x => x.completed).length;
+const gTot = gaps.length;
+const gPct = gTot ? Math.round((gDone / gTot) * 100) : 0;
+
+dv.paragraph(`**Chapters Completed:** <progress value="${cDone}" max="${cTot}"></progress> **${cPct}%** (${cDone}/${cTot})`);
+dv.paragraph(`**Knowledge Gaps Resolved:** <progress value="${gDone}" max="${gTot}"></progress> **${gPct}%** (${gDone}/${gTot})`);
+```
 
 > [!abstract]- Paste Textbook TOC / Course Outline Here
 > *Drop the raw textbook table of contents here on Day 1. Top-level checkboxes (`- [ ]`) drive the Chapter progress bar above; indented sub-bullets won't skew the chapter count.*
